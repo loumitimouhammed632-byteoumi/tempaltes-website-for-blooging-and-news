@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدونة الأنباء التفاعلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #2563eb; --bg: #f8fafc; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); margin: 0; color: #334155; }
+        
+        /* شريط التنقل */
+        header { background: white; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        
+        /* منطقة المحتوى */
+        .container { padding: 40px 10%; animation: fadeIn 0.8s ease; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .card { background: white; border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.4s; border: 1px solid #e2e8f0; }
+        .card:hover { transform: scale(1.03); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .content { padding: 20px; }
+        
+        /* تأثيرات الانتقال السلس */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* النافذة المنبثقة الاحترافية */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-body { background: white; width: 90%; max-width: 700px; padding: 40px; border-radius: 24px; position: relative; animation: popUp 0.3s ease; }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-size: 24px; font-weight: bold; color: var(--accent);">NEWS HUB</div>
+    <nav>الرئيسية | مقالات | تواصل</nav>
+</header>
+
+<div class="container">
+    <div class="grid" id="news-container"></div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-body">
+        <h2 id="mTitle"></h2>
+        <p id="mDesc" style="line-height: 1.8;"></p>
+        <button onclick="closeModal()" style="margin-top:20px; padding:10px 20px; cursor:pointer;">إغلاق</button>
+    </div>
+</div>
+
+<script>
+    const newsData = [
+        { title: "ثورة الذكاء الاصطناعي", desc: "يتحدث هذا المقال عن كيف سيغير الذكاء الاصطناعي العالم في العقد القادم من خلال الأتمتة والابتكار.", img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" },
+        { title: "مستقبل الطاقة النظيفة", desc: "تستثمر الدول الكبرى الآن في السيارات الكهربائية كحل أساسي لأزمة المناخ العالمية.", img: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800" },
+        { title: "استكشاف كوكب المريخ", desc: "بعثات فضائية جديدة تهدف إلى إيجاد حياة أو موارد صالحة للاستخدام البشري على المريخ.", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800" }
+    ];
+
+    const container = document.getElementById('news-container');
+
+    newsData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <img src="${item.img}" alt="${item.title}">
+            <div class="content">
+                <h3>${item.title}</h3>
+                <p>${item.desc.substring(0, 50)}...</p>
+            </div>
+        `;
+        card.onclick = () => openModal(item.title, item.desc);
+        container.appendChild(card);
+    });
+
+    function openModal(title, desc) {
+        document.getElementById('mTitle').innerText = title;
+        document.getElementById('mDesc').innerText = desc;
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+</script>
+</body>
+</html>
